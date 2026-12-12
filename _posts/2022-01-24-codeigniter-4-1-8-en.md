@@ -1,12 +1,13 @@
 ---
 layout: post
-title: "CodeIgniter 4.1.8 Released: XSS Fix in API\ResponseTrait"
+title: "CodeIgniter 4.1.8 Released: XSS Fix in API\\ResponseTrait"
 date: 2022-01-24
 categories: [codeigniter]
 tags: [codeigniter, php, release, "4.1.8"]
 lang: en
 image: /assets/images/codeigniter-update.jpg
 ---
+
 CodeIgniter 4.1.8 was released on January 24, 2022. The release notes list a single security fix, and it is one to check if your application uses `API\ResponseTrait`.
 
 ## Security Fix
