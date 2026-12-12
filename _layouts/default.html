@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{% if page.lang == 'en' %}en{% else %}ko{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.home %}{{ site.title }}{% elsif page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{% if page.title and page.home != true %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+  <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="og:image" content="{{ '/assets/images/codeigniter-update.jpg' | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">
+        <span class="brand-flame" aria-hidden="true">🔥</span>
+        <span>{% if page.lang == 'en' %}CodeIgniter Updates{% else %}CodeIgniter 업데이트{% endif %}</span>
+      </a>
+      <nav class="site-nav" aria-label="Language">
+        <a href="{{ '/' | relative_url }}"{% if page.lang != 'en' %} class="active" aria-current="page"{% endif %}>한국어</a>
+        <a href="{{ '/en/' | relative_url }}"{% if page.lang == 'en' %} class="active" aria-current="page"{% endif %}>English</a>
+        <a href="https://github.com/{{ site.repository }}" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>{% if page.lang == 'en' %}CodeIgniter release news, summarized from the official changelog.{% else %}공식 변경 로그를 바탕으로 CodeIgniter 업데이트 소식을 정리합니다.{% endif %}</p>
+      <p>
+        <a href="https://codeigniter.com" target="_blank" rel="noreferrer">codeigniter.com</a>
+        · <a href="https://github.com/codeigniter4/framework/releases" target="_blank" rel="noreferrer">{% if page.lang == 'en' %}Official releases{% else %}공식 릴리스{% endif %}</a>
+        · <a href="{% if page.lang == 'en' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}한국어로 보기{% else %}Read in English{% endif %}</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
