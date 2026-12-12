@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap');
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff9f2;
+  --surface: #ffffff;
+  --text: #1a1512;
+  --dim: #7a6a5e;
+  --border: #efe3d6;
+  --accent: #e65100;
+  --accent-soft: #fdeadd;
+  --teal: #0f766e;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171210;
+    --surface: #221b17;
+    --text: #f5ece3;
+    --dim: #b3a08f;
+    --border: #3a2d24;
+    --accent: #ff8a3d;
+    --accent-soft: #3a2413;
+    --teal: #2dd4bf;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.65;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  color: var(--text);
+  font-family: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  font-weight: 800;
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand:hover { text-decoration: none; }
+.site-nav { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.site-nav a {
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.site-nav a.active { background: var(--accent); color: #fff; }
+.site-nav a:hover { text-decoration: none; color: var(--text); }
+.site-nav a.active:hover { color: #fff; }
+
+main.wrap { padding-top: 28px; padding-bottom: 56px; }
+
+.hero { margin-bottom: 36px; }
+.hero-cover, .post-cover {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+}
+.hero h1, .post-header h1 {
+  font-family: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  font-weight: 800;
+  font-size: clamp(28px, 6vw, 42px);
+  line-height: 1.25;
+  margin: 22px 0 10px;
+}
+.hero-intro { font-size: 17px; color: var(--dim); margin: 0 0 10px; max-width: 42em; }
+.hero-stats { font-size: 14px; color: var(--dim); margin: 0; }
+
+.section-label {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  margin: 0 0 10px;
+}
+.featured { margin-bottom: 40px; }
+.featured-card {
+  display: block;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  color: var(--text);
+}
+.featured-card:hover { text-decoration: none; border-color: var(--accent); }
+.featured-card h2 {
+  font-family: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  font-size: clamp(22px, 4.5vw, 30px);
+  line-height: 1.35;
+  margin: 10px 0 6px;
+}
+
+.version-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.version-badge.small { font-size: 12px; padding: 1px 8px; }
+
+.card-meta, .post-meta { color: var(--dim); font-size: 14px; margin: 4px 0; }
+.card-excerpt { color: var(--dim); margin: 8px 0 12px; }
+.read-more { color: var(--teal); font-weight: 700; font-size: 14px; }
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.list-head h2 {
+  font-family: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  font-size: 24px;
+  margin: 0;
+}
+.search-box input {
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  min-width: min(280px, 80vw);
+}
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+.post-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: var(--text);
+}
+.post-card:hover { text-decoration: none; border-color: var(--accent); }
+.post-card h3 {
+  font-family: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 10px 0 4px;
+}
+.post-card .card-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+.empty-state {
+  color: var(--dim);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 24px;
+  text-align: center;
+}
+
+.post { max-width: 760px; margin: 0 auto; }
+.post-back { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.post-header { margin-bottom: 20px; }
+.post-header h1 { margin-top: 12px; }
+.lang-switch { font-weight: 700; margin: 8px 0 0; }
+.post-cover { margin-bottom: 28px; }
+.post-body { font-size: 16.5px; }
+.post-body h2 {
+  font-family: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  font-size: 24px;
+  margin: 36px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.post-body h3 { font-size: 19px; margin: 26px 0 8px; }
+.post-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--accent-soft);
+  padding: 1px 6px;
+  border-radius: 6px;
+  word-break: break-all;
+}
+.post-body pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow-x: auto;
+}
+.post-body pre code { background: none; padding: 0; }
+.post-body blockquote {
+  margin: 16px 0;
+  padding: 4px 16px;
+  border-left: 4px solid var(--accent);
+  color: var(--dim);
+}
+.post-body table { border-collapse: collapse; width: 100%; overflow-x: auto; display: block; }
+.post-body th, .post-body td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+.post-body img { max-width: 100%; border-radius: var(--radius); }
+
+.more-posts {
+  margin-top: 48px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.more-posts h2 { font-family: "Noto Serif KR", "Apple SD Gothic Neo", serif; font-size: 20px; }
+.more-posts ul { list-style: none; margin: 0; padding: 0; }
+.more-posts li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.more-posts li time { color: var(--dim); font-size: 13px; margin-left: auto; }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--dim);
+  font-size: 14px;
+  padding: 28px 0 40px;
+}
+.site-footer p { margin: 4px 0; }
