@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{% assign version = page.tags | last %}
+<article class="post">
+  <p class="post-back">
+    <a href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}← All updates{% else %}← 전체 글 목록{% endif %}</a>
+  </p>
+  <header class="post-header">
+    {% if version contains '.' %}<span class="version-badge">v{{ version }}</span>{% endif %}
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% if page.lang == 'en' %}{{ page.date | date: "%B %-d, %Y" }}{% else %}{{ page.date | date: "%Y년 %-m월 %-d일" }}{% endif %}</time>
+      {% if page.tags %} · {{ page.tags | join: ", " }}{% endif %}
+    </p>
+    {% comment %}Link to the same post in the other language, if it exists.{% endcomment %}
+    {% if page.lang == 'en' %}
+      {% assign other_slug = page.slug | remove: '-en' %}
+    {% else %}
+      {% assign other_slug = page.slug | append: '-en' %}
+    {% endif %}
+    {% for other in site.posts %}
+      {% if other.slug == other_slug %}
+        <p class="lang-switch"><a href="{{ other.url | relative_url }}">{% if page.lang == 'en' %}한국어로 보기{% else %}Read in English{% endif %} →</a></p>
+      {% endif %}
+    {% endfor %}
+  </header>
+  {% if page.image %}
+  <img class="post-cover" src="{{ page.image | relative_url }}" alt="CodeIgniter update">
+  {% endif %}
+  <div class="post-body">
+    {{ content }}
+  </div>
+  {% if page.lang == 'en' %}
+    {% assign siblings = site.posts | where: "lang", "en" %}
+  {% else %}
+    {% assign siblings = site.posts | where_exp: "post", "post.lang == 'ko' or post.lang == nil" %}
+  {% endif %}
+  {% if siblings.size > 1 %}
+  <aside class="more-posts">
+    <h2>{% if page.lang == 'en' %}Other versions{% else %}다른 버전 소식{% endif %}</h2>
+    <ul>
+      {% assign shown = 0 %}
+      {% for post in siblings %}
+        {% if post.url != page.url and shown < 5 %}
+          {% assign post_version = post.tags | last %}
+          <li>
+            {% if post_version contains '.' %}<span class="version-badge small">v{{ post_version }}</span>{% endif %}
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{% if page.lang == 'en' %}{{ post.date | date: "%b %-d, %Y" }}{% else %}{{ post.date | date: "%Y-%m-%d" }}{% endif %}</time>
+          </li>
+          {% assign shown = shown | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+</article>
