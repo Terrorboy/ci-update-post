@@ -31,18 +31,32 @@ layout: default
   <div class="post-body">
     {{ content }}
   </div>
-  {% if page.lang == 'en' %}
-    {% assign siblings = site.posts | where: "lang", "en" %}
-  {% else %}
-    {% assign siblings = site.posts | where_exp: "post", "post.lang == 'ko' or post.lang == nil" %}
-  {% endif %}
-  {% if siblings.size > 1 %}
+  {% comment %}Count same-language posts with a plain loop: the where_exp
+  expression form ("post.lang == 'ko' or post.lang == nil") fails to parse
+  on GitHub Pages' Jekyll and breaks the whole build.{% endcomment %}
+  {% assign sibling_count = 0 %}
+  {% for post in site.posts %}
+    {% assign lang_match = false %}
+    {% if page.lang == 'en' %}
+      {% if post.lang == 'en' %}{% assign lang_match = true %}{% endif %}
+    {% elsif post.lang == 'ko' or post.lang == nil %}
+      {% assign lang_match = true %}
+    {% endif %}
+    {% if lang_match %}{% assign sibling_count = sibling_count | plus: 1 %}{% endif %}
+  {% endfor %}
+  {% if sibling_count > 1 %}
   <aside class="more-posts">
     <h2>{% if page.lang == 'en' %}Other versions{% else %}다른 버전 소식{% endif %}</h2>
     <ul>
       {% assign shown = 0 %}
-      {% for post in siblings %}
-        {% if post.url != page.url and shown < 5 %}
+      {% for post in site.posts %}
+        {% assign lang_match = false %}
+        {% if page.lang == 'en' %}
+          {% if post.lang == 'en' %}{% assign lang_match = true %}{% endif %}
+        {% elsif post.lang == 'ko' or post.lang == nil %}
+          {% assign lang_match = true %}
+        {% endif %}
+        {% if lang_match and post.url != page.url and shown < 5 %}
           {% assign post_version = post.tags | last %}
           <li>
             {% if post_version contains '.' %}<span class="version-badge small">v{{ post_version }}</span>{% endif %}
