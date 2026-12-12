@@ -1,0 +1,78 @@
+---
+layout: default
+title: "CodeIgniter Updates"
+lang: en
+home: true
+---
+{% assign posts = site.posts | where: "lang", "en" %}
+<section class="hero">
+  <img class="hero-cover" src="{{ '/assets/images/codeigniter-update.jpg' | relative_url }}" alt="CodeIgniter update">
+  <h1>CodeIgniter update news</h1>
+  <p class="hero-intro">Security fixes and notable changes from every new CodeIgniter release, summarized so you can update with confidence.</p>
+  {% if posts.size > 0 %}
+  <p class="hero-stats">
+    {{ posts.size }} update posts
+    · Last updated {{ posts.first.date | date: "%B %-d, %Y" }}
+  </p>
+  {% endif %}
+</section>
+
+{% if posts.size == 0 %}
+<p class="empty-state">No posts published yet. The first update post is on its way.</p>
+{% else %}
+{% assign featured = posts.first %}
+{% assign featured_version = featured.tags | last %}
+<section class="featured">
+  <p class="section-label">Latest release</p>
+  <a class="featured-card" href="{{ featured.url | relative_url }}">
+    {% if featured_version contains '.' %}<span class="version-badge">v{{ featured_version }}</span>{% endif %}
+    <h2>{{ featured.title }}</h2>
+    <p class="card-meta"><time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%B %-d, %Y" }}</time></p>
+    <p class="card-excerpt">{{ featured.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
+    <span class="read-more">Read more →</span>
+  </a>
+</section>
+
+{% if posts.size > 1 %}
+<section class="post-list-section">
+  <div class="list-head">
+    <h2>All posts</h2>
+    <label class="search-box">
+      <span class="sr-only">Search posts</span>
+      <input id="post-search" type="search" placeholder="Search by version or title (e.g. 4.7)" autocomplete="off">
+    </label>
+  </div>
+  <div class="post-grid" id="post-grid">
+    {% for post in posts offset: 1 %}
+    {% assign version = post.tags | last %}
+    <a class="post-card" href="{{ post.url | relative_url }}" data-search="{{ post.title | downcase }} {{ version }} {{ post.date | date: '%Y-%m-%d' }}">
+      {% if version contains '.' %}<span class="version-badge small">v{{ version }}</span>{% endif %}
+      <h3>{{ post.title }}</h3>
+      <p class="card-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+      <p class="card-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>
+      <span class="read-more">Read more →</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="empty-state" id="no-results" hidden>No posts match your search.</p>
+</section>
+<script>
+(function () {
+  var input = document.getElementById('post-search');
+  var cards = document.querySelectorAll('#post-grid .post-card');
+  var noResults = document.getElementById('no-results');
+  if (!input) return;
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var show = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+      card.style.display = show ? '' : 'none';
+      if (show) visible += 1;
+    });
+    if (noResults) noResults.hidden = visible !== 0;
+  });
+})();
+</script>
+{% endif %}
+{% endif %}
