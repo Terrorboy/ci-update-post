@@ -4,23 +4,29 @@ title: "CodeIgniter Updates"
 lang: en
 home: true
 ---
-{% assign posts = site.posts | where: "lang", "en" %}
+{% assign post_count = 0 %}
+{% assign featured = nil %}
+{% for post in site.posts %}
+  {% if post.lang == 'en' %}
+    {% assign post_count = post_count | plus: 1 %}
+    {% if featured == nil %}{% assign featured = post %}{% endif %}
+  {% endif %}
+{% endfor %}
 <section class="hero">
   <img class="hero-cover" src="{{ '/assets/images/codeigniter-update.jpg' | relative_url }}" alt="CodeIgniter update">
   <h1>CodeIgniter update news</h1>
   <p class="hero-intro">Security fixes and notable changes from every new CodeIgniter release, summarized so you can update with confidence.</p>
-  {% if posts.size > 0 %}
+  {% if post_count > 0 %}
   <p class="hero-stats">
-    {{ posts.size }} update posts
-    · Last updated {{ posts.first.date | date: "%B %-d, %Y" }}
+    {{ post_count }} update posts
+    · Last updated {{ featured.date | date: "%B %-d, %Y" }}
   </p>
   {% endif %}
 </section>
 
-{% if posts.size == 0 %}
+{% if post_count == 0 %}
 <p class="empty-state">No posts published yet. The first update post is on its way.</p>
 {% else %}
-{% assign featured = posts.first %}
 {% assign featured_version = featured.tags | last %}
 <section class="featured">
   <p class="section-label">Latest release</p>
@@ -33,7 +39,7 @@ home: true
   </a>
 </section>
 
-{% if posts.size > 1 %}
+{% if post_count > 1 %}
 <section class="post-list-section">
   <div class="list-head">
     <h2>All posts</h2>
@@ -43,7 +49,11 @@ home: true
     </label>
   </div>
   <div class="post-grid" id="post-grid">
-    {% for post in posts offset: 1 %}
+    {% assign seen = 0 %}
+    {% for post in site.posts %}
+    {% if post.lang == 'en' %}
+    {% assign seen = seen | plus: 1 %}
+    {% if seen > 1 %}
     {% assign version = post.tags | last %}
     <a class="post-card" href="{{ post.url | relative_url }}" data-search="{{ post.title | downcase }} {{ version }} {{ post.date | date: '%Y-%m-%d' }}">
       {% if version contains '.' %}<span class="version-badge small">v{{ version }}</span>{% endif %}
@@ -52,6 +62,8 @@ home: true
       <p class="card-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>
       <span class="read-more">Read more →</span>
     </a>
+    {% endif %}
+    {% endif %}
     {% endfor %}
   </div>
   <p class="empty-state" id="no-results" hidden>No posts match your search.</p>
